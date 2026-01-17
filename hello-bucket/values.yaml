@@ -1,0 +1,17 @@
+# GCS Bucket Configuration
+bucketName: "my-app-storage-dev-20260116"
+location: "US"
+storageClass: "STANDARD"
+versioning: true
+
+# Lifecycle rules
+lifecycleRules:
+  - action: "Delete"
+    age: 30
+
+# Environment
+environment: "development"
+
+# GCP Configuration
+gcp:
+  projectId: "helical-sled-477919-e9"

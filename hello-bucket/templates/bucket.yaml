@@ -1,0 +1,28 @@
+apiVersion: storage.cnrm.cloud.google.com/v1beta1
+kind: StorageBucket
+metadata:
+  name: {{ .Values.bucketName }}
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    cnrm.cloud.google.com/project-id: {{ .Values.gcp.projectId }}
+  labels:
+    app: {{ .Chart.Name }}
+    environment: {{ .Values.environment }}
+    managed-by: helm
+spec:
+  location: {{ .Values.location }}
+  storageClass: {{ .Values.storageClass }}
+  uniformBucketLevelAccess: true
+  {{- if .Values.versioning }}
+  versioning:
+    enabled: {{ .Values.versioning }}
+  {{- end }}
+  {{- if .Values.lifecycleRules }}
+  lifecycleRule:
+    {{- range .Values.lifecycleRules }}
+    - action:
+        type: {{ .action }}
+      condition:
+        age: {{ .age }}
+    {{- end }}
+  {{- end }}

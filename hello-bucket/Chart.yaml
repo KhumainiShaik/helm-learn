@@ -1,0 +1,14 @@
+apiVersion: v2
+name: hello-bucket
+description: Provisions GCS bucket via Config Connector
+type: application
+version: 0.1.0
+appVersion: "1.0"
+keywords:
+  - gcp
+  - storage
+  - config-connector
+  - kcc
+maintainers:
+  - name: Platform Team
+    email: platform@example.com
